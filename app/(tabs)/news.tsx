@@ -64,7 +64,7 @@ const news = () => {
         const fetchNews = async () => {
             try {
                 const response = await fetch(
-                    `https://newsapi.org/v2/everything?sortBy=popularity&searchIn=title,description&language=en&from=${formattedDate}&q=(investment OR stocks)&apiKey=57164dd4c34342aeb7d6cd5375d9551e`
+                    `https://newsapi.org/v2/everything?sortBy=popularity&searchIn=title,description&language=en&from=${formattedDate}&q=(investment OR stocks)&apiKey=${process.env.EXPO_PUBLIC_NEWS_API_KEY}`
                 );
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);

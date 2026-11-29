@@ -30,7 +30,7 @@ const info = () => {
     const [data, setData] = useState(null);
     const [metricData, setMetricData] = useState(null);
     const [error, setError] = useState<string | null>(null);
-    const API_KEY = "lgcXX0PHRKKvFNuhbKQ1dSsOFODym1ky"; // replace with your actual API key
+    const API_KEY = process.env.EXPO_PUBLIC_FMP_API_KEY;
     const url = `https://financialmodelingprep.com/api/v3/profile/${ticker}?apikey=${API_KEY}`;
     const urlMetric = `https://financialmodelingprep.com/api/v3/quote/${ticker}?apikey=${API_KEY}`;
 

@@ -7,8 +7,7 @@ import TopGainers from "@/components/TopGainers";
 import TopLosers from "@/components/TopLosers";
 import MostActive from "@/components/MostActive";
 
-const API_KEY = "demo";
-// const API_KEY = "T04ILKFBYYCSQB8Z";
+const API_KEY = process.env.EXPO_PUBLIC_ALPHA_VANTAGE_KEY ?? "demo";
 const URL = `https://www.alphavantage.co/query?function=TOP_GAINERS_LOSERS&apikey=${API_KEY}`;
 
 // Function to format numbers with K and M suffixes

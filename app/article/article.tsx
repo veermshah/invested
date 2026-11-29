@@ -27,7 +27,7 @@ const Article = () => {
     const [chatGPTResponse, setChatGPTResponse] = useState("");
 
     const options = { method: "GET", headers: { accept: "application/json" } };
-    const apiURL = `https://api.diffbot.com/v3/article?url=${url}&token=464d5bced970787e28e15d22b5a6017a&paging=false`;
+    const apiURL = `https://api.diffbot.com/v3/article?url=${url}&token=${process.env.EXPO_PUBLIC_DIFFBOT_TOKEN}&paging=false`;
     const openAIKey = apikey.OPENAI_API_KEY;
 
     async function getChatGPTResponse(text) {
@@ -59,7 +59,7 @@ const Article = () => {
 
     useEffect(() => {
         fetch(
-            `https://api.diffbot.com/v3/article?url=${url}&token=464d5bced970787e28e15d22b5a6017a&paging=false`,
+            `https://api.diffbot.com/v3/article?url=${url}&token=${process.env.EXPO_PUBLIC_DIFFBOT_TOKEN}&paging=false`,
             options
         )
             .then((response) => response.json())
